@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salary Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Smart Compensation Insight</p>
+          <h1>Estimate employee salary with a polished, modern experience.</h1>
+          <p class="subtext">
+            Enter a few professional details and get an instant salary forecast powered by a trained regression model.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <form id="salary-form">
+            <label>
+              Experience (years)
+              <input id="experience" type="number" min="0" step="1" value="4" required />
+            </label>
+
+            <label>
+              Education
+              <select id="education" required>
+                <option value="Bachelor">Bachelor</option>
+                <option value="Master">Master</option>
+                <option value="PhD">PhD</option>
+              </select>
+            </label>
+
+            <label>
+              Location
+              <select id="location" required>
+                <option value="New York">New York</option>
+                <option value="Los Angeles">Los Angeles</option>
+                <option value="Chicago">Chicago</option>
+                <option value="San Francisco">San Francisco</option>
+              </select>
+            </label>
+
+            <label>
+              Currency
+              <select id="currency" required>
+                <option value="INR">Indian Rupee (INR)</option>
+                <option value="USD">US Dollar (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="GBP">British Pound (GBP)</option>
+                <option value="JPY">Japanese Yen (JPY)</option>
+                <option value="AUD">Australian Dollar (AUD)</option>
+                <option value="CAD">Canadian Dollar (CAD)</option>
+                <option value="SGD">Singapore Dollar (SGD)</option>
+              </select>
+            </label>
+
+            <button type="submit">Predict Salary</button>
+          </form>
+
+          <div id="result-card" class="result-card hidden" aria-live="polite">
+            <p class="result-label">Estimated salary</p>
+            <div id="result-value" class="result-value">$0</div>
+            <p id="result-message" class="result-message">Your prediction will appear here.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>
